@@ -356,7 +356,7 @@
             {
                 id: 'base',
                 title: 'Base',
-                price: 50,
+                price: 0,
                 desc: 'Базовая информация о выкупе: регистрация, работа с площадками и проведение безопасных сделок.',
                 isVip: false
             },
@@ -384,7 +384,7 @@
                 <div class="pkg-card ${pkg.isVip ? 'vip' : ''}" id="card-${pkg.id}" onclick="selectPackage('${pkg.id}')">
                     ${pkg.isVip ? '<span class="vip-badge">MAX РЕЗУЛЬТАТ</span>' : ''}
                     <div class="pkg-name">${pkg.title}</div>
-                    <div class="pkg-price">${pkg.price} BYN</div>
+                    <div class="pkg-price">${pkg.price > 0 ? `${pkg.price} BYN` : 'Бесплатно'}</div>
                     <div class="pkg-desc">${pkg.desc}</div>
                 </div>
             `).join('');
@@ -416,8 +416,8 @@
             document.getElementById('card-' + pkgId).classList.add('selected');
 
             document.getElementById('summary-title').textContent = `Тариф ${selectedPkg.title}`;
-            document.getElementById('summary-desc').textContent = `${selectedPkg.price} BYN`;
-            document.getElementById('pay-btn').textContent = `Оплатить ${selectedPkg.price} BYN`;
+            document.getElementById('summary-desc').textContent = selectedPkg.price > 0 ? `${selectedPkg.price} BYN` : 'Бесплатно';
+            document.getElementById('pay-btn').textContent = selectedPkg.price > 0 ? `Оплатить ${selectedPkg.price} BYN` : 'Получить бесплатно';
             document.getElementById('bottom-bar').classList.add('visible');
 
             if (tg.HapticFeedback) {
